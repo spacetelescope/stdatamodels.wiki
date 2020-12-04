@@ -115,6 +115,8 @@ $ git tag -a a.b.d-dev -m "Tagging a.b.d-dev on master"
 $ git push upstream a.b.d-dev
 ```
 
+# Publish the package
+
 ## Publish to GitHub releases
 
 1. Visit the stdatamodels repository's [releases page](https://github.com/spacetelescope/stdatamodels/releases).  You should see the new tag for your release version listed at the top, without a link or description.
