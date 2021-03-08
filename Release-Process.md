@@ -37,7 +37,7 @@ $ git checkout -b a.b.x
 $ git push -u upstream HEAD
 ```
 
-5. Travis should notice the new branch and run the tests.  Wait until the build passes before proceeding.
+5. GitHub actions should notice the new branch and run the tests.  Wait until the job completes before proceeding.
 
 ## Patch release
 
@@ -62,11 +62,11 @@ $ git cherry-pick ...
 $ git push upstream HEAD
 ```
 
-# Review the release branch's latest Travis build
+# Review the release branch's latest CI run
 
-The creation or update of the release branch should have triggered a build on Travis.  Find the a.b.x branch listed here:
+The creation or update of the release branch should have triggered a CI job on GitHub actions.  Find the a.b.x branch listed here:
 
-https://travis-ci.com/github/spacetelescope/stdatamodels/branches
+https://github.com/spacetelescope/stdatamodels/actions/workflows/ci.yml
 
 and click through to the latest build.
 
