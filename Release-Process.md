@@ -74,7 +74,6 @@ and click through to the latest build.
 
 Once the release branch is situated, it's a good idea to confirm that our release candidate doesn't break the following test suites:
 
-- [jwst](https://github.com/spacetelescope/jwst) unit tests
 - [jwst](https://github.com/spacetelescope/jwst) regression tests
 - [romancal](https://github.com/spacetelescope/romancal) unit tests
 
