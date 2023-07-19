@@ -1,3 +1,8 @@
+These steps describe how to make a release. This guide assumes that you have cloned `stdatamodels`, and added a remote named named `upstream`:
+```shell
+git remote add upstream https://github.com/spacetelescope/stdatamodels.git
+```
+
 # 1. Update metadata in the `main` / `master` branch
 
 These steps should be undertaken on the `main` / `master` branch:
@@ -8,7 +13,7 @@ These steps should be undertaken on the `main` / `master` branch:
 
 # 2. Manage the release branch
 
-If you're making a major or minor version release, then the release branch will not yet exist. If you're releasing a patch version, then a release branch will already exist. Select one of the next two sections accordingly. The following steps assume that the `spacetelescope/stdatamodels` remote is named `upstream`.
+If you're making a major or minor version release, then the release branch will not yet exist. If you're releasing a patch version, then a release branch will already exist. Select one of the next two sections accordingly.
 
 ## New major / minor version
 
