@@ -17,7 +17,7 @@ If you're making a major or minor version release, then the release branch will 
 
 ## New major / minor version
 
-1. Fetch and checkout the upstream master:
+1. Fetch and checkout the upstream `main` / `master`:
 
 ```shell
 git fetch --all --tags
@@ -55,7 +55,7 @@ git checkout a.b.x
 git pull
 ```
 
-2. Cherry-pick relevant commits from master that should be included in the patch release (including the new changelog commit):
+2. Cherry-pick relevant commits from `main` / `master` that should be included in the patch release (including the new changelog commit):
 
 ```shell
 git cherry-pick ...
