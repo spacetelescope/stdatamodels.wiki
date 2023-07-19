@@ -11,7 +11,7 @@ These steps should be undertaken on the `main` / `master` branch:
 
 2. Commit your changes and push to `main` / `master` on `spacetelescope/stdatamodels`.
 
-# 2. Manage the release branch
+# 2. Create or update the release branch
 
 If you're making a major or minor version release, then the release branch will not yet exist. If you're releasing a patch version, then a release branch will already exist. Select one of the next two sections accordingly.
 
@@ -67,19 +67,19 @@ git cherry-pick ...
 git push upstream HEAD
 ```
 
-# 3. Review the release branch's latest CI run
+# 3. Review the release branch's latest automated test run
 
 The creation or update of the release branch should have triggered a CI job on GitHub actions. Find the latest build on the `a.b.x` branch in the `Actions` tab:
 
 https://github.com/spacetelescope/stdatamodels/actions/workflows/ci.yml
 
-# 4. Run tests on downstream packages
+# 4. Run tests on downstream packages against the desired release commit
 
 Once the release branch is situated, it's a good idea to confirm that our release candidate doesn't break the following test suites:
 
 - [`jwst` regression tests](https://plwishmaster.stsci.edu:8081/blue/organizations/jenkins/RT%2FJWST/activity) (add a PEP508 string to the `pip` dependencies input field that points to the release commit, e.g. `git+https://github.com/spacetelescope/stdatamodels.git@fbd97cc`)
 
-# 5. Tag the most recent commit with the release version
+# 5. Tag the desired release commit with the release version
 
 At this point, you should have the release branch checked out and ready to tag.
 
@@ -105,19 +105,19 @@ git reset --hard a.b.c
 git push upstream stable --force
 ```
 
-# 7. Publish the package to PyPI
+# 7. Make a GitHub release and publish the package to PyPI
 
-## Publish to GitHub releases
+## Create a new GitHub release
 
-1. Visit the [`spacetelescope/stdatamodels` repository's releases page](https://github.com/spacetelescope/stdatamodels/releases). You should see the new tag for your release version listed at the top, without a link or description.
+1. Visit the [`spacetelescope/stdatamodels` repository's releases page](https://github.com/spacetelescope/stdatamodels/releases).
 
 2. Click [Draft a new release](https://github.com/spacetelescope/stdatamodels/releases/new).
 
-3. Select the existing tag, and title the release the same as the tag (i.e., `a.b.c`).
+3. Select the existing tag that you just created and pushed, and title the release the same as the tag (i.e., `a.b.c`).
 
 5. Press the `Publish release` button.
 
-## Confirm PyPI publish
+## Validate that the package did publish to PyPI
 
 Publishing the GitHub release should trigger [an automated workflow that should build the wheel and source distribution and publish the package to PyPI](https://github.com/spacetelescope/stdatamodels/actions/workflows/publish-to-pypi.yml). 
 
