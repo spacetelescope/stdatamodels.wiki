@@ -1,4 +1,4 @@
-# Update metadata in the `main` / `master` branch
+# 1. Update metadata in the `main` / `master` branch
 
 These steps should be undertaken on the `main` / `master` branch:
 
@@ -6,7 +6,7 @@ These steps should be undertaken on the `main` / `master` branch:
 
 2. Commit your changes and push to `main` / `master` on `spacetelescope/stdatamodels`.
 
-# Manage the release branch
+# 2. Manage the release branch
 
 If you're making a major or minor version release, then the release branch will not yet exist. If you're releasing a patch version, then a release branch will already exist. Select one of the next two sections accordingly. The following steps assume that the `spacetelescope/stdatamodels` remote is named `upstream`.
 
@@ -62,19 +62,19 @@ git cherry-pick ...
 git push upstream HEAD
 ```
 
-# Review the release branch's latest CI run
+# 3. Review the release branch's latest CI run
 
 The creation or update of the release branch should have triggered a CI job on GitHub actions. Find the latest build on the `a.b.x` branch in the `Actions` tab:
 
 https://github.com/spacetelescope/stdatamodels/actions/workflows/ci.yml
 
-# Run tests on our consuming packages
+# 4. Run tests on our consuming packages
 
 Once the release branch is situated, it's a good idea to confirm that our release candidate doesn't break the following test suites:
 
 - [jwst](https://github.com/spacetelescope/jwst) regression tests
 
-# Tag the most recent commit with the release version
+# 5. Tag the most recent commit with the release version
 
 At this point, you should have the release branch checked out and ready to tag.
 
@@ -90,7 +90,7 @@ git tag -a a.b.c -m "Tagging a.b.c release on a.b.x release branch"
 git push upstream a.b.c
 ```
 
-# Maintain the stable branch (if necessary)
+# 6. Maintain the stable branch (if necessary)
 
 The `stable` branch points to the latest official release of stdatamodels. If the current release has become the latest, then the next step is to rewrite the stable branch to point our new tag.
 
@@ -100,7 +100,7 @@ git reset --hard a.b.c
 git push upstream stable --force
 ```
 
-# Publish the package to PyPI
+# 7. Publish the package to PyPI
 
 ## Publish to GitHub releases
 
