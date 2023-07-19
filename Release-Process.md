@@ -119,8 +119,9 @@ git push upstream stable --force
 
 ## Confirm PyPI publish
 
-The repo is configured with [an automated workflow that should publish the package to PyPI when the release is published](https://github.com/spacetelescope/stdatamodels/actions/workflows/publish-to-pypi.yml). After this workflow completes, you can confirm that you're able to install the new version using `pip`:
+Publishing the GitHub release should trigger [an automated workflow that should build the wheel and source distribution and publish the package to PyPI](https://github.com/spacetelescope/stdatamodels/actions/workflows/publish-to-pypi.yml). 
 
+After this workflow completes, you can confirm that you're able to install the new version using `pip`:
 ```shell
 pip install stdatamodels==a.b.c
 ```
