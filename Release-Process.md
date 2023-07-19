@@ -1,74 +1,72 @@
-# Prepare master for release
+# Update metadata in the `main` / `master` branch
 
-These steps should be undertaken on the master branch:
+These steps should be undertaken on the `main` / `master` branch:
 
-1. Update the project changelog (CHANGES.rst in the repo root) and change "unreleased" next to your intended release to the current date in YYYY-MM-DD format.
+1. Edit the change log `CHANGES.rst`; in the entry corresponding to your intended release (`a.b.c (unreleased)`), change `unreleased` to the current date in `YYYY-MM-DD` format. Also add a new change log entry above, with the format `a.b.d (unreleased)`.
 
-2. Open a PR and merge the above changes to master.
+2. Commit your changes and push to `main` / `master` on `spacetelescope/stdatamodels`.
 
-# Create/update the release branch
+# Manage the release branch
 
-If you're making a major or minor version release, then the release branch will not yet exist.  If you're releasing a patch version, then a release branch will already exist.  Select one of the next two sections accordingly.  The following steps assume that the spacetelescope/stdatamodels remote is named `upstream`.
+If you're making a major or minor version release, then the release branch will not yet exist. If you're releasing a patch version, then a release branch will already exist. Select one of the next two sections accordingly. The following steps assume that the `spacetelescope/stdatamodels` remote is named `upstream`.
 
-## Major or minor version release
+## New major / minor version
 
 1. Fetch and checkout the upstream master:
 
-```
-$ git fetch upstream
-$ git checkout upstream/master
+```shell
+git fetch --all --tags
+git checkout upstream/master
 ```
 
 2. Inspect the log to ensure that no commits have snuck in since your changelog updates:
 
-```
-$ git log
+```shell
+git log
 ```
 
-3.  Create a new release branch.  The name of the release branch should share the major and minor version of your release version, but the patch version should be `x`.  For example, when releasing `1.8.0`, name the branch `1.8.x`.
+3.  Create a new release branch. The name of the release branch should share the major and minor version of your release version, but the patch version should be `x`. For example, when releasing `1.8.0`, name the branch `1.8.x`.
 
-```
-$ git checkout -b a.b.x
+```shell
+git checkout -b a.b.x
 ```
 
 4. Push the branch to the upstream remote:
 
-```
-$ git push -u upstream HEAD
+```shell
+git push -u upstream HEAD
 ```
 
-5. GitHub actions should notice the new branch and run the tests.  Wait until the job completes before proceeding.
+5. GitHub actions should notice the new branch and run the tests. Wait until the job completes before proceeding.
 
-## Patch release
+## Patch release of an existing major / minor version
 
 In the case of a patch release, the release branch will already exist.
 
-1. Checkout and freshen release branch (this assumes that your local branch is already tracking upstream/a.b.x):
+1. Checkout and freshen release branch (this assumes that your local branch is already tracking `upstream/a.b.x`):
 
-```
-$ git checkout a.b.x
-$ git pull
+```shell
+git checkout a.b.x
+git pull
 ```
 
 2. Cherry-pick relevant commits from master that should be included in the patch release (including the new changelog commit):
 
-```
-$ git cherry-pick ...
+```shell
+git cherry-pick ...
 ```
 
 3. Push updates to the upstream remote:
 
-```
-$ git push upstream HEAD
+```shell
+git push upstream HEAD
 ```
 
 # Review the release branch's latest CI run
 
-The creation or update of the release branch should have triggered a CI job on GitHub actions.  Find the a.b.x branch listed here:
+The creation or update of the release branch should have triggered a CI job on GitHub actions. Find the latest build on the `a.b.x` branch in the `Actions` tab:
 
 https://github.com/spacetelescope/stdatamodels/actions/workflows/ci.yml
-
-and click through to the latest build.
 
 # Run tests on our consuming packages
 
@@ -76,48 +74,48 @@ Once the release branch is situated, it's a good idea to confirm that our releas
 
 - [jwst](https://github.com/spacetelescope/jwst) regression tests
 
-# Create the release tag
+# Tag the most recent commit with the release version
 
 At this point, you should have the release branch checked out and ready to tag.
 
 1. Create an annotated tag with a name that matches your intended release:
 
-```
-$ git tag -a a.b.c -m "Tagging a.b.c release on a.b.x release branch"
+```shell
+git tag -a a.b.c -m "Tagging a.b.c release on a.b.x release branch"
 ```
 
 2. Push the new tag to the upstream remote:
 
-```
-$ git push upstream a.b.c
+```shell
+git push upstream a.b.c
 ```
 
 # Maintain the stable branch (if necessary)
 
-The `stable` branch points to the latest official release of stdatamodels.  If the current release has become the latest, then the next step is to rewrite the stable branch to point our new tag.
+The `stable` branch points to the latest official release of stdatamodels. If the current release has become the latest, then the next step is to rewrite the stable branch to point our new tag.
 
-```
-$ git checkout stable
-$ git reset --hard a.b.c
-$ git push upstream stable --force
+```shell
+git checkout stable
+git reset --hard a.b.c
+git push upstream stable --force
 ```
 
-# Publish the package
+# Publish the package to PyPI
 
 ## Publish to GitHub releases
 
-1. Visit the stdatamodels repository's [releases page](https://github.com/spacetelescope/stdatamodels/releases).  You should see the new tag for your release version listed at the top, without a link or description.
+1. Visit the [`spacetelescope/stdatamodels` repository's releases page](https://github.com/spacetelescope/stdatamodels/releases). You should see the new tag for your release version listed at the top, without a link or description.
 
 2. Click [Draft a new release](https://github.com/spacetelescope/stdatamodels/releases/new).
 
-3. Select the existing tag, and title the release the same as the tag (i.e., a.b.c).
+3. Select the existing tag, and title the release the same as the tag (i.e., `a.b.c`).
 
 5. Press the `Publish release` button.
 
-## Confirm pypi publish
+## Confirm PyPI publish
 
-The repo is configured with an action that should publish the package to pypi when the release is created.  After a few minutes, confirm that you're able to install the new version using pip:
+The repo is configured with [an automated workflow that should publish the package to PyPI when the release is published](https://github.com/spacetelescope/stdatamodels/actions/workflows/publish-to-pypi.yml). After this workflow completes, you can confirm that you're able to install the new version using `pip`:
 
-```
-$ pip install stdatamodels==a.b.c
+```shell
+pip install stdatamodels==a.b.c
 ```
