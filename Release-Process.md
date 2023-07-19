@@ -72,7 +72,7 @@ https://github.com/spacetelescope/stdatamodels/actions/workflows/ci.yml
 
 Once the release branch is situated, it's a good idea to confirm that our release candidate doesn't break the following test suites:
 
-- [`jwst` regression tests](https://plwishmaster.stsci.edu:8081/blue/organizations/jenkins/RT%2FJWST/activity)
+- [`jwst` regression tests](https://plwishmaster.stsci.edu:8081/blue/organizations/jenkins/RT%2FJWST/activity) (add a PEP508 string in the dependency override input field that points to the most recent commit, e.g. `git+https://github.com/spacetelescope/stdatamodels.git@<commit_hash>`)
 
 # 5. Tag the most recent commit with the release version
 
