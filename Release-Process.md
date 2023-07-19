@@ -71,7 +71,7 @@ git push upstream HEAD
 
 The creation or update of the release branch should have triggered a CI job on GitHub actions. Find the latest build on the `a.b.x` branch in the `Actions` tab:
 
-https://github.com/spacetelescope/stdatamodels/actions/workflows/ci.yml
+https://github.com/spacetelescope/stdatamodels/actions/workflows/ci.yml?query=branch%3Amaster
 
 # 4. Run tests on downstream packages against the desired release commit
 
@@ -97,7 +97,7 @@ git push upstream a.b.c
 
 # 6. Maintain the stable branch (if necessary)
 
-The `stable` branch points to the latest official release of stdatamodels. If the current release has become the latest, then the next step is to rewrite the stable branch to point our new tag.
+The `stable` branch points to the latest official release of `stdatamodels`. If the current release has become the latest, then the next step is to rewrite the stable branch to point our new tag.
 
 ```shell
 git checkout stable
