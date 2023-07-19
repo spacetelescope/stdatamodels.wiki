@@ -68,11 +68,11 @@ The creation or update of the release branch should have triggered a CI job on G
 
 https://github.com/spacetelescope/stdatamodels/actions/workflows/ci.yml
 
-# 4. Run tests on our consuming packages
+# 4. Run tests on downstream packages
 
 Once the release branch is situated, it's a good idea to confirm that our release candidate doesn't break the following test suites:
 
-- [jwst](https://github.com/spacetelescope/jwst) regression tests
+- [`jwst` regression tests](https://plwishmaster.stsci.edu:8081/blue/organizations/jenkins/RT%2FJWST/activity)
 
 # 5. Tag the most recent commit with the release version
 
