@@ -1,4 +1,4 @@
-These steps describe how to make a release. This guide assumes that you have cloned `stdatamodels`, and added a remote named named `upstream`:
+This guide assumes that you have cloned `stdatamodels`, and added a remote named `upstream` pointing to the central repository:
 ```shell
 git remote add upstream https://github.com/spacetelescope/stdatamodels.git
 ```
