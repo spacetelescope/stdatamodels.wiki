@@ -131,10 +131,7 @@ pip install stdatamodels==a.b.c
 
 1. Make sure `CHANGES.rst` has a section for the next release.
 
-2. Tag `main` / `master` for further development (if necessary)
-
-   If the release branch has diverged from `main` / `master`, you will need to tag the `HEAD` of `main` / `master` with a development tag. This allows the `setuptools-scm` plugin to show the correct version for a locally installation. For example, if we just released version `1.2.1`, the development tag would be `1.2.2.dev`.
-
+2. **If the commit with the release tag is not on `main` / `master`**, you should tag the next commit on `main` / `master` with a development tag (i.e. if we just released version `1.2.1` on `release/1.2.x`, the development tag should be `1.2.2.dev` on the `main` / `master` commit directly after the divergence). This allows `setuptools-scm` to show the correct version when installing the package locally (`pip install .`).
    ```
    git fetch upstream
    git checkout upstream/master
