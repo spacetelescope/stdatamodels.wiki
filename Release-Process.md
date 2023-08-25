@@ -127,7 +127,7 @@ Additionally, you can test installing the new version with `pip`:
 pip install stdatamodels==a.b.c
 ```
 
-# 6. Prepare `main` / `master` for further development
+# 8. Prepare `main` / `master` for further development
 
 1. Make sure `CHANGES.rst` has a section for the next release.
 
